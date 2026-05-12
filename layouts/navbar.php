@@ -4,7 +4,6 @@ $role = $_SESSION['user']['role'];
 
 <div class="sidebar" id="sidebar">
     <button class="toggle-btn" id="toggleSidebar">☰</button>
-
     <h2 class="sidebar-title"><?= ucfirst($role) ?> Panel</h2>
 
     <ul class="sidebar-menu">
@@ -37,5 +36,5 @@ $role = $_SESSION['user']['role'];
 <div class="main" id="main">
     <div class="topbar">
         <button id="toggleSidebarTop" class="toggle-top">☰</button>
-        <div class="user-info"><?= $_SESSION['user']['user']['email'] ?></div>
+        <div class="user-info"><?= $_SESSION['user']['email'] ?? 'User' ?></div>
     </div>

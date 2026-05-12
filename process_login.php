@@ -1,24 +1,27 @@
 <?php
+
 session_start();
 
-if (!isset($_GET['data'])) {
-    header("Location: login.php");
+header("Content-Type: application/json");
+
+$data = json_decode(
+    file_get_contents("php://input"),
+    true
+);
+
+if (!$data) {
+
+    echo json_encode([
+        "status" => "error"
+    ]);
+
     exit;
 }
 
-$userData = json_decode($_GET['data'], true);
+// simpan session
+$_SESSION['user'] = $data;
 
-// Jika gagal decode
-if (!$userData) {
-    header("Location: login.php");
-    exit;
-}
-
-// Simpan ke session PHP
-$_SESSION['user'] = $userData;
-
-// Debug opsional:
-// echo "<pre>"; print_r($_SESSION); echo "</pre>";
-
-header("Location: index.php");
-exit;
+echo json_encode([
+    "status" => "success"
+]);
+?>

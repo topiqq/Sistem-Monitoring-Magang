@@ -11,7 +11,7 @@
 <body>
     <!-- Added animated purple abstract background elements -->
     <div class="background-blur"></div>
-    
+
     <!-- Animated purple blobs -->
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
@@ -20,7 +20,7 @@
     <!-- Enhanced card with better styling and animations -->
     <div class="login-container">
         <div class="card-glow"></div>
-        
+
         <form id="login-form">
             <div class="form-header">
                 <h1>LOGIN</h1>
@@ -34,7 +34,11 @@
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+                    <span id="togglePassword" class="toggle-password">👁️</span>
+                </div>
+
                 <span class="input-underline"></span>
             </div>
 
@@ -47,7 +51,8 @@
         </form>
     </div>
 
-<script src="assets/js/script.js"></script>
+    <script src="assets/js/script.js"></script>
 
 </body>
+
 </html>

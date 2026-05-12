@@ -16,7 +16,6 @@
 </div>
 
 
-<!-- MODAL -->
 <div id="detailModal" class="modal" style="display:none;">
     <div class="modal-box">
 
@@ -38,6 +37,10 @@
 </div>
 
 <script>
+    function ringkasTeks(teks, batas = 40) {
+        if (!teks) return '-';
+        return teks.length > batas ? teks.substring(0, batas) + '...' : teks;
+    }
 
     // LOAD LAPORAN
     async function loadData() {
@@ -51,10 +54,10 @@
         data.forEach((l, i) => {
             rows += `
         <tr>
-            <td>${i+1}</td>
+            <td>${i + 1}</td>
             <td>${l.nama_mahasiswa}</td>
             <td>${l.tanggal}</td>
-            <td>${l.aktivitas.substring(0, 40)}...</td>
+            <td>${ringkasTeks(l.aktivitas)}</td>
             <td>
                 <button onclick="detail(${l.id_laporan})">Detail</button>
             </td>
@@ -74,15 +77,36 @@
     async function detail(id) {
         const d = await api("laporan.php?id=" + id);
 
-        selectedMahasiswa = d.id_mahasiswa;
-        selectedLaporan = d.id_laporan;
+        selectedMahasiswa = d.id_mahasiswa;   // FIX
+        selectedLaporan = d.id_laporan;       // FIX
 
         document.getElementById("modal-nama").innerText = d.nama_mahasiswa;
         document.getElementById("modal-tanggal").innerText = d.tanggal;
         document.getElementById("modal-aktivitas").innerText = d.aktivitas;
 
+        if (d.id_evaluasi) {
+            // SUDAH DIEVALUASI (READ-ONLY)
+            document.getElementById("ev_catatan").value = d.catatan;
+            document.getElementById("ev_nilai").value = d.nilai;
+
+            document.getElementById("ev_catatan").disabled = true;
+            document.getElementById("ev_nilai").disabled = true;
+            document.getElementById("btn-save").style.display = "none";
+
+        } else {
+            // BELUM DIEVALUASI (BISA ISI)
+            document.getElementById("ev_catatan").value = "";
+            document.getElementById("ev_nilai").value = "";
+
+            document.getElementById("ev_catatan").disabled = false;
+            document.getElementById("ev_nilai").disabled = false;
+            document.getElementById("btn-save").style.display = "block";
+        }
+
         document.getElementById("detailModal").style.display = "flex";
     }
+
+
 
     function closeModal() {
         document.getElementById("detailModal").style.display = "none";

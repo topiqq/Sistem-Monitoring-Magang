@@ -1,11 +1,15 @@
-<div class="dashboard-container">
-    <h1 class="dashboard-title">Dashboard Admin</h1>
+    <div class="dashboard-container">
+    <h1 class="dashboard-title">
+        Dashboard Admin
+    </h1>
+
     <p class="dashboard-subtitle">
-        Selamat datang, <?= $user['user']['email']; ?>
+        Selamat datang,
+        <?= $user['email'] ?? 'User'; ?>
     </p>
 
-
     <div class="menu-cards">
+
         <a href="index.php?page=mahasiswa" class="menu-card">
             <h3>📘 Mahasiswa</h3>
             <p>Kelola data mahasiswa</p>

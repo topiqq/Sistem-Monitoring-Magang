@@ -17,6 +17,30 @@
     </table>
 </div>
 
+<div id="perusahaanModal" class="modal" style="display:none;">
+    <div class="modal-box">
+        <h3 id="modalTitlePerusahaan">Tambah Perusahaan</h3>
+        <form id="perusahaanForm">
+            <input type="hidden" id="perusahaan_id">
+
+            <label for="perusahaan_nama">Nama Perusahaan:</label>
+            <input type="text" id="perusahaan_nama" required>
+
+            <label for="perusahaan_alamat">Alamat:</label>
+            <textarea id="perusahaan_alamat"></textarea>
+
+            <label for="perusahaan_email">Email:</label>
+            <input type="email" id="perusahaan_email">
+
+            <label for="perusahaan_posisi">Posisi Magang:</label>
+            <input type="text" id="perusahaan_posisi">
+
+            <button type="submit" id="btn-save-perusahaan">Simpan</button>
+            <button type="button" onclick="closePerusahaanModal()">Tutup</button>
+        </form>
+    </div>
+</div>
+
 <script>
     async function loadPerusahaan() {
         const data = await api("perusahaan.php");
@@ -43,44 +67,62 @@
 
     window.addEventListener("load", loadPerusahaan);
 
-    // ================== CRUD ==================
+    // New/Modified functions for Modal
+    function openPerusahaanModal(id = null, data = {}) {
+        document.getElementById("perusahaan_id").value = id || '';
+        document.getElementById("modalTitlePerusahaan").innerText = id ? "Edit Perusahaan" : "Tambah Perusahaan";
+
+        if (id) {
+            document.getElementById("perusahaan_nama").value = data.nama_perusahaan;
+            document.getElementById("perusahaan_alamat").value = data.alamat;
+            document.getElementById("perusahaan_email").value = data.email;
+            document.getElementById("perusahaan_posisi").value = data.posisi_magang;
+        } else {
+            document.getElementById("perusahaanForm").reset();
+        }
+
+        document.getElementById("perusahaanModal").style.display = "flex";
+    }
+
+    function closePerusahaanModal() {
+        document.getElementById("perusahaanModal").style.display = "none";
+    }
 
     async function tambahPerusahaan() {
-        const nama = prompt("Nama Perusahaan:");
-        const alamat = prompt("Alamat:");
-        const email = prompt("Email:");
-        const posisi_magang = prompt("Posisi Magang:");
-
-        const res = await api("perusahaan.php", "POST", {
-            nama_perusahaan: nama,
-            alamat,
-            email,
-            posisi_magang
-        });
-
-        alert(res.message);
-        loadPerusahaan();
+        openPerusahaanModal(null);
     }
 
     async function editPerusahaan(id) {
         const p = await api(`perusahaan.php?id=${id}`);
+        openPerusahaanModal(id, p);
+    }
 
-        const nama = prompt("Nama Perusahaan:", p.nama_perusahaan);
-        const alamat = prompt("Alamat:", p.alamat);
-        const email = prompt("Email:", p.email);
-        const posisi_magang = prompt("Posisi Magang:", p.posisi_magang);
+    // New form submission handler
+    document.getElementById("perusahaanForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
 
-        const res = await api("perusahaan.php", "PUT", {
-            id_perusahaan: id,
-            nama_perusahaan: nama,
-            alamat,
-            email,
-            posisi_magang
-        });
+        const id_perusahaan = document.getElementById("perusahaan_id").value;
+        const isEdit = !!id_perusahaan;
+
+        const nama_perusahaan = document.getElementById("perusahaan_nama").value;
+        const alamat = document.getElementById("perusahaan_alamat").value;
+        const email = document.getElementById("perusahaan_email").value;
+        const posisi_magang = document.getElementById("perusahaan_posisi").value;
+
+        let res;
+        let payload = { nama_perusahaan, alamat, email, posisi_magang };
+
+        if (isEdit) {
+            payload.id_perusahaan = id_perusahaan;
+            res = await api("perusahaan.php", "PUT", payload);
+        } else {
+            res = await api("perusahaan.php", "POST", payload);
+        }
 
         alert(res.message);
+        closePerusahaanModal();
         loadPerusahaan();
-    }
+    });
 
     async function hapusPerusahaan(id) {
         if (!confirm("Hapus perusahaan ini?")) return;

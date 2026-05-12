@@ -2,8 +2,7 @@
 <script>
     console.log("FOOTER LOADED");
     console.log("API:", typeof api);
-    document.getElementById("toggleSidebarTop").addEventListener("click", toggleSidebar);
-    document.getElementById("toggleSidebar").addEventListener("click", toggleSidebar);
+    document.getElementById("toggleSidebarTop").addEventListener("click", toggleSidebar); // Hanya gunakan tombol Topbar
 
     function toggleSidebar() {
         document.getElementById("sidebar").classList.toggle("collapsed");

@@ -8,29 +8,63 @@
 
 <script>
 
-async function loadEvalMhs(){
+    async function loadEvalMhs() {
 
-    const MHS = <?= $user['user']['id_ref'] ?>;
+        const MHS =
+            <?= $user['user']['id_ref'] ?? 0 ?>;
 
-    const data = await api("evaluasi.php?id_mahasiswa="+MHS);
+        const data =
+            await api(
+                "evaluasi.php?id_mahasiswa=" + MHS
+            );
 
-    let html = "";
+        let html = "";
 
-    data.forEach(e=>{
+        if (Array.isArray(data)) {
 
-        html += `
-        <div class="card-eval">
-            <div><b>Tanggal Laporan:</b> ${e.tanggal_laporan ?? "-"}</div>
-            <div><b>Aktivitas:</b> ${e.aktivitas ? e.aktivitas.substring(0,60)+'...' : "-"}</div>
-            <div><b>Nilai:</b> ${e.nilai ?? "-"}</div>
-            <div><b>Catatan:</b><br>${e.catatan ?? "-"}</div>
-        </div>
-        `;
-    });
+            data.forEach(e => {
 
-    document.getElementById("ev-list").innerHTML = html;
-}
+                html += `
+            <div class="card-eval">
 
-loadEvalMhs();
+                <div>
+                    <b>Tanggal Laporan:</b>
+                    ${e.tanggal_laporan ?? "-"}
+                </div>
+
+                <div>
+                    <b>Aktivitas:</b>
+                    ${e.aktivitas
+                        ? e.aktivitas.substring(0, 60) + '...'
+                        : "-"
+                    }
+                </div>
+
+                <div>
+                    <b>Nilai:</b>
+                    ${e.nilai ?? "-"}
+                </div>
+
+                <div>
+                    <b>Catatan:</b><br>
+                    ${e.catatan ?? "-"}
+                </div>
+
+            </div>
+            `;
+            });
+
+        } else {
+
+            html =
+                `<p>Data evaluasi gagal dimuat</p>`;
+        }
+
+        document
+            .getElementById("ev-list")
+            .innerHTML = html;
+    }
+
+    loadEvalMhs();
 
 </script>
